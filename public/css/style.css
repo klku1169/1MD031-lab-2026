@@ -1,7 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Agbalumo&family=Cormorant:wght@700&display=swap');
-@import 'https://fonts.googleapis.com/css?family=Pacifico|Dosis';
+@import 'https://fonts.googleapis.com/css?family=Pacifico|Dosis'; /*imorterar Google Fonts*/
 body {
     font-size: 12pt;
+    font-family: "Dosis", "Arial", "serif"; /*första, andra tredjehandsval om inte finns*/
+}
+.ingredient {
+    font-weight: bold;
+    color: rgb(65, 65, 65);
+}
+
+
+.burger-name {
+    text-transform: uppercase;
 }
 
 p {
