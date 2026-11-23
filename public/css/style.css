@@ -4,19 +4,63 @@ body {
     font-size: 12pt;
     font-family: "Dosis", "Arial", "serif"; /*första, andra tredjehandsval om inte finns*/
 }
+
+section {
+    margin: 1em;
+    padding: 1em;
+}
+
+
+/*Header*/
+#header {
+    border: 10px Dotted #121111;
+}
+
+/*Burgarsectionen*/
+.burger-name {
+    text-transform: uppercase;
+    color: #ff5500;
+}
+#burgers {
+    background-color: rgb(183, 236, 183);
+    margin: 1em;
+    border: 10px Dotted #ff0000;
+}
+#burgers img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 150px;
+    object-fit: cover;
+    padding: 0.5em;
+}
 .ingredient {
     font-weight: bold;
     color: rgb(65, 65, 65);
 }
 
 
-.burger-name {
-    text-transform: uppercase;
+/*Leveranssectionen*/
+#leveransinfo {
+    background-color: black;
+    color: white;
+    border: 10px Dotted #fffefe;
+}
+p {
+    color: white;
 }
 
-p {
-    color: red;
+/*Slutför beställning*/
+button:hover {
+    background-color: #ff5500; /* valfri färg, t.ex. orange */
+    cursor: pointer;
 }
+Button {
+    margin: 1em;
+    margin-left: 1em;
+}
+
+
 
 h1 {
     font-family: 'Agbalumo';
@@ -24,7 +68,7 @@ h1 {
 }
 main, header, footer, nav ul {
     max-width: 40rem;
-    margin: 0 auto 0 auto;
+    margin: auto;
 }
 main {
     background-color: bisque;
