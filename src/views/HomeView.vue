@@ -18,6 +18,40 @@ import io from 'socket.io-client'
 
 const socket = io("localhost:3000");
 
+function MenuItem(name, imgUrl, kCal, gluten, lactose) {
+  this.name = name;
+  this.imgUrl = imgUrl;
+  this.kCal = kCal;
+  this.gluten = gluten;
+  this.lactose = lactose;
+}
+
+const burgers = [new MenuItem(
+  "Slayig Burger",
+"https://media-platform.cdn4dd.com/media/online_ordering_asset/processed/79f92152-971b-4d6b-a012-26e5a0a98ea4.jpg",
+500,
+true,
+false
+),
+new MenuItem(
+  "Gottig Burger",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnuPRB_5nWiaEDfT8PwiScYJdDFlN-3BPs83OM6xx8vA&s=10",
+  1300,
+  false,
+  false
+),
+new MenuItem(
+  "Crazy Burger",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR2d6I7rJzE6AwOmy-tDq5X_qjS-zmOT0QpE7hexJwXg&s=10",
+  4,
+  true,
+  true
+)
+];
+
+console.log(burgers);
+
+
 export default {
   name: 'HomeView',
   components: {
@@ -25,10 +59,7 @@ export default {
   },
   data: function () {
     return {
-      burgers: [ {name: "small burger", kCal: 250},
-                 {name: "standard burger", kCal: 450},
-                 {name: "large burger", kCal: 850}
-               ]
+      burgers: burgers
     }
   },
   methods: {
