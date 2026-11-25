@@ -1,0 +1,23 @@
+[
+    {
+        "name": "Slayig Burger",
+        "kCal": 500,
+        "lactose": true,
+        "gluten": false,
+        "img": "https://media-platform.cdn4dd.com/media/online_ordering_asset/processed/79f92152-971b-4d6b-a012-26e5a0a98ea4.jpg"
+    },
+    {
+        "name": "Gottig Burger",
+        "kCal": 1300,
+        "lactose": false,
+        "gluten": false,
+        "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnuPRB_5nWiaEDfT8PwiScYJdDFlN-3BPs83OM6xx8vA&s=10"
+    },
+    {
+        "name": "Crazy Burger",
+        "kCal": 4,
+        "lactose": true,
+        "gluten": true,
+        "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR2d6I7rJzE6AwOmy-tDq5X_qjS-zmOT0QpE7hexJwXg&s=10"
+    }
+]
