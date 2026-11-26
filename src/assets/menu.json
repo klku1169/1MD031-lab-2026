@@ -10,7 +10,7 @@
         "name": "Gottig Burger",
         "kCal": 1300,
         "lactose": false,
-        "gluten": false,
+        "gluten": true,
         "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnuPRB_5nWiaEDfT8PwiScYJdDFlN-3BPs83OM6xx8vA&s=10"
     },
     {

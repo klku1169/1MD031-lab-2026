@@ -18,15 +18,23 @@
   <div class="allaburger">
     <Burger
       v-for="burger in menu"
-      :key="burger.name"
-      :burger="burger"
+      v-bind:burger="burger" 
+      v-bind:key="burger.name"
+      v-on:orderedBurger="addToOrder($event)"
     />
   </div>
 </section>
 
-<div id="map" v-on:click="addOrder">
-  click here
-</div>
+  <div>Klicka på kartan för att välja leverandadress:</div>
+
+<div class="mapWrapper">
+  <div id="map" v-on:click="setLocation">
+    <div
+    v-bind:style="{left: location.x + 'px', top: location.y + 'px' }">
+    T
+    </div>
+  </div>
+</div>  
 
 
 
@@ -41,14 +49,6 @@
                         <input type="email" id="email" v-model="email" required="required" placeholder="E-mail address">
                     </p>
                     <p>
-                        <label for="street">Street</label><br>
-                        <input type="text" id="street" v-model="street" required="required" placeholder="Street address">
-                    </p>
-                    <p>
-                        <label for="housenumber">House number</label><br>
-                        <input type="number" id="housenumber" v-model="housenumber" required="required" placeholder="House number">
-                    </p>
-                    <p>
                         <label for="Betalmetod">Betalmetod</label><br>
                             <select id="Betalmetod" v-model="Betalmetod">
                                 <option>Kort</option>
@@ -60,7 +60,7 @@
                         Gender:<br>
                         <label><input type="radio" v-model="gender" value="female" checked> Female</label><br>
                         <label><input type="radio" v-model="gender" value="male"> Male</label><br>
-                        <label><input type="radio" v-model="gender" value="prefer-not-to-say"> Unisex </label>
+                        <label><input type="radio" v-model="gender" value="unisex"> Unisex </label>
                     </p>
             </section>
 
@@ -127,40 +127,81 @@ export default {
       menu: menu,
       name:'',
       email:'',
-      street:'',
-      housenumber:'',
       Betalmetod:'',
       gender:'',
+      orderedBurgers: {},
+      location: {x: 0, y: 0}
     }
   },
+
   methods: {
     getOrderNumber: function () {
       return Math.floor(Math.random()*100000);
     },
-    addOrder: function (event) {
-      var offset = {x: event.currentTarget.getBoundingClientRect().left,
-                    y: event.currentTarget.getBoundingClientRect().top};
-      socket.emit("addOrder", { orderId: this.getOrderNumber(),
-                                details: { x: event.clientX - 10 - offset.x,
-                                           y: event.clientY - 10 - offset.y },
-                                orderItems: ["Beans", "Curry"]
-                              }
-                 );
+    setLocation: function (event) {
+      var offset = {
+        x: event.currentTarget.getBoundingClientRect().left,
+        y: event.currentTarget.getBoundingClientRect().top
+      };
+
+      this.location = {
+        x: event.clientX - 10 - offset.x,
+        y: event.clientY - 10 - offset.y
+      };
+
+      console.log(this.location);
+    },
+
+    addToOrder: function (event) {
+      this.orderedBurgers[event.name] = event.amount;
     },
 
     printOrderInfo: function () {
-  console.log(this.name, this.email, this.street, this.housenumber, this.payment, this.gender);
-},
+      console.log(this.orderedBurgers)
+      console.log(this.name, this.email, this.payment, this.gender);
+
+      socket.emit("addOrder", {
+        orderId: this.getOrderNumber(),
+        details: {
+          x: this.location.x,
+          y: this.location.y
+        },
+        orderItems: this.orderedBurgers,
+        customerInfo: {
+          name: this.name,
+          email: this.email,
+          gender: this.gender,
+          paymentMethod: this.Betalmetod
+        }
+      });
+    },
   }
 }
+
 </script>
 
 <style>
   #map {
-    width: 300px;
-    height: 300px;
-    background-color: red;
+    position: relative;
+    width: 1920px;
+    height: 1078px;
+    background: url("/img/polacks.jpg");
   }
+#map div {
+    position: absolute;
+    background: black;
+    color: white;
+    border-radius: 10px;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    line-height: 20px;
+  }
+.mapWrapper {
+  width: 100%;
+  height: 400px;
+  overflow: scroll;
+}
 
   body {
     font-size: 12pt;

@@ -6,17 +6,24 @@
       <img 
         v-bind:src="burger.img"
         :alt="burger.name">
-        </figure>
+    </figure>
         
-        <ul class="kalorier">
+    <ul class="kalorier">
           <li>{{ burger.kCal }} kCal</li>
-        </ul>
+    </ul>
 
-        Innehåller:
-        <ul class="ingredient">
+    Innehåller:
+    <ul class="ingredient">
           <li v-if="burger.gluten">Gluten</li>
           <li v-if="burger.lactose">Laktos</li>
-        </ul>
+    </ul>
+
+    <div>
+      <button type="button" @click="removeBurger">-</button>
+      <span>{{ amountOrdered }}</span>
+      <button type="button" @click="addBurger">+</button>
+    </div>
+
   </div>
 </template>
 
@@ -25,8 +32,34 @@ export default {
   name: 'OneBurger',
   props: {
     burger: Object
+  },
+  data: function () {
+  return {
+    amountOrdered: 0,
+    }
+},
+
+methods: {
+  addBurger: function () {
+  this.amountOrdered += 1;
+  this.$emit('orderedBurger', { 
+    name: this.burger.name,
+    amount: this.amountOrdered 
+    });
+},
+removeBurger: function () {
+      if (this.amountOrdered > 0) {
+        this.amountOrdered -= 1;
+        this.$emit('orderedBurger', {
+          name: this.burger.name,
+          amount: this.amountOrdered
+        });
+      }
+    }
   }
 }
+
+
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

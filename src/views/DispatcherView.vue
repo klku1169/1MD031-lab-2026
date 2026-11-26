@@ -1,11 +1,22 @@
 <template>
-    <div id="orders">
+<div id="orders">
       <div id="orderList">
         <div v-for="(order, key) in orders" v-bind:key="'order'+key">
-          #{{ key }}: {{ order.orderItems.join(", ") }}
+          #{{ key }}:
+        <ul>
+            <template v-for="(amount, burgerName) in order.orderItems" :key="burgerName">
+            <!-- <li v-if="amount > 0">
+                {{ burgerName }}: {{ amount }}
+              </li> -->
+            </template>
+          </ul>
+          <div v-if="order.customerInfo">
+            {{ order.customerInfo.name }} ({{ order.customerInfo.email }}) - {{ order.customerInfo.gender }}, {{ order.customerInfo.paymentMethod }}
+          </div>
         </div>
         <button v-on:click="clearQueue">Clear Queue</button>
       </div>
+
       <div id="dots">
           <div v-for="(order, key) in orders" v-bind:style="{ left: order.details.x + 'px', top: order.details.y + 'px'}" v-bind:key="'dots' + key">
             {{ key }}
